@@ -1,0 +1,9 @@
+## Interface: 16001
+## Title: RageKow's Lazy Addon
+## Author: joeproit
+## Version: 0.1.0
+## Notes: Automatic General, Social and Public chat routing. Type /lazy for help.
+## SavedVariables: RageKowLazyAccount
+## SavedVariablesPerCharacter: RageKowLazyDB
+
+RageKowLazyAddon.lua
