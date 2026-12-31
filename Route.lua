@@ -41,9 +41,12 @@ function addon.route(points,player,level,skip,previous)
 end
 
 -- WoW facing runs counterclockwise from north. Map Y increases south.
-function addon.direction(player,target,facing)
+function addon.bearing(player,target,facing)
     local atan=math.atan2 or math.atan
-    local angle=atan(player.x-target.x,player.y-target.y)-(facing or 0)
+    return atan(player.x-target.x,player.y-target.y)-(facing or 0)
+end
+function addon.direction(player,target,facing)
+    local angle=addon.bearing(player,target,facing)
     local i=math.floor(angle*4/math.pi+.5)%8+1
     if facing then
         return ({"Ahead","Ahead left","Left","Back left","Behind","Back right","Right","Ahead right"})[i]
