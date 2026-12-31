@@ -1,9 +1,12 @@
 ## Interface: 16001
 ## Title: RageKow's Lazy Addon
 ## Author: joeproit
-## Version: 0.1.0
-## Notes: Automatic General, Social and Public chat routing. Type /lazy for help.
+## Version: 0.2.0-beta1
+## Notes: Chat setup and solo quest suggestions. Use /lazy guide for leveling.
 ## SavedVariables: RageKowLazyAccount
-## SavedVariablesPerCharacter: RageKowLazyDB
+## OptionalDeps: Questie
+## SavedVariablesPerCharacter: RageKowLazyDB, RageKowGuideDB
 
 RageKowLazyAddon.lua
+Route.lua
+Guide.lua
