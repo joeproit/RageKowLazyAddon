@@ -176,10 +176,13 @@ SLASH_RAGEKOWLAZY1="/lazy"
 SLASH_RAGEKOWLAZY2="/rklazy"
 SlashCmdList.RAGEKOWLAZY=function(msg)
     msg=msg:lower():match("^%s*(.-)%s*$")
+    if msg=="guide" or msg:match("^guide%s") then
+        return SlashCmdList.RKLEVEL(msg:sub(6):match("^%s*(.*)$"))
+    end
     if msg=="undo" then run(undo)
     elseif msg=="setup" then db.disabled=false run(setup)
     else
-        say((db.disabled and "Disabled" or initialized and "Active" or "Waiting").."  /lazy setup  /lazy undo")
+        say((db.disabled and "Disabled" or initialized and "Active" or "Waiting").."  /lazy guide  /lazy setup  /lazy undo")
         for _,row in ipairs(channels) do
             local n=number(row[1])
             say(row[1].."  "..(n>0 and "/"..n or "offline"))
