@@ -1,6 +1,8 @@
+local _,addon=...
 -- RageKow's Lazy Addon, English WoW Forever
 local events = CreateFrame("Frame")
 local db, pending, initialized
+local guildGroups = {GUILD=true, OFFICER=true}
 local groups = {"GUILD","OFFICER","PARTY","PARTY_LEADER","WHISPER",
                 "BN_WHISPER","BN_WHISPER_INFORM","INSTANCE_CHAT","INSTANCE_CHAT_LEADER"}
 local channels = {
@@ -61,9 +63,18 @@ local function setup()
         db.tabs,db.colors,db.joined = {},{},{}
     end
     local social, public = tab("Social"),tab("Public")
+    -- Older layouts already have these two groups in Social. Move them
+    -- only after a destination is available. Keep Social as the fallback.
+    local ok,guild = pcall(tab,"Guild")
+    if not ok then
+        say(tostring(guild)..". Guild chat stays in Social. Retry with /lazy setup.")
+        guild=nil
+    end
     for _,name in ipairs(groups) do
-        if contains(db.original,name) or (ChatTypeGroup and ChatTypeGroup[name]) then
-            call(social,"AddMessageGroup",name)
+        if guildGroups[name] or contains(db.original,name) or (ChatTypeGroup and ChatTypeGroup[name]) then
+            local dest = guildGroups[name] and guild or social
+            call(dest,"AddMessageGroup",name)
+            if dest~=social then call(social,"RemoveMessageGroup",name) end
             call(ChatFrame1,"RemoveMessageGroup",name)
         end
     end
@@ -176,13 +187,25 @@ SLASH_RAGEKOWLAZY1="/lazy"
 SLASH_RAGEKOWLAZY2="/rklazy"
 SlashCmdList.RAGEKOWLAZY=function(msg)
     msg=msg:lower():match("^%s*(.-)%s*$")
+    if msg=="settings" then return addon.settings() end
+    if msg=="status" then return addon.maintenance() end
+    if msg=="guild" then
+        if db.disabled then say("Chat setup is off. Use /lazy setup to enable it.") return end
+        local f=db.tabs and db.tabs.Guild and lookup(db.tabs.Guild)
+        if not f then say("Guild tab unavailable. Use /lazy setup outside combat.") return end
+        if FCF_SelectDockFrame then FCF_SelectDockFrame(f) end
+        return
+    end
+    if msg=="combat" or msg:match("^combat%s") then
+        return SlashCmdList.RKCOMBAT(msg:sub(7):match("^%s*(.*)$"))
+    end
     if msg=="guide" or msg:match("^guide%s") then
         return SlashCmdList.RKLEVEL(msg:sub(6):match("^%s*(.*)$"))
     end
     if msg=="undo" then run(undo)
     elseif msg=="setup" then db.disabled=false run(setup)
     else
-        say((db.disabled and "Disabled" or initialized and "Active" or "Waiting").."  /lazy guide  /lazy setup  /lazy undo")
+        say((db.disabled and "Disabled" or initialized and "Active" or "Waiting").."  /lazy settings  /lazy status  /lazy guild  /lazy combat  /lazy guide  /lazy setup  /lazy undo")
         for _,row in ipairs(channels) do
             local n=number(row[1])
             say(row[1].."  "..(n>0 and "/"..n or "offline"))

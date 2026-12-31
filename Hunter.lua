@@ -35,12 +35,21 @@ end
 function addon.talent()
     if select(2,UnitClass("player"))~="HUNTER" then return "" end
     if UnitLevel("player")<10 then return "Beast Mastery starts at level 10" end
-    if not (GetTalentInfo and GetNumTalents) then return "Talent data unavailable" end
+    local modern=C_SpecializationInfo or {}
+    local get=GetTalentInfo or modern.GetTalentInfo
+    local count=GetNumTalents or modern.GetNumTalents
+    if not get then return "Talent data unavailable" end
     local ranks,spent={details={}},{0,0,0}
     for tree=1,3 do
-        for i=1,GetNumTalents(tree) or 0 do
-            local name,_,row,_,rank,cap,_,ok=GetTalentInfo(tree,i)
-            if name and type(rank)=="number" and cap and row then
+        local total=count and count(tree) or 40
+        for i=1,total do
+            local success,name,icon,row,col,rank,cap,exceptional,ok=pcall(get,tree,i)
+            if not success or not name then break end
+            if type(name)=="table" then
+                local t=name
+                name,row,rank,cap,ok=t.name,t.tier or t.row,t.rank or t.currentRank,t.maxRank,t.meetsPrereq
+            end
+            if type(name)=="string" and type(rank)=="number" and type(cap)=="number" and type(row)=="number" then
                 ranks[name]=rank
                 ranks.details[name]={row=row,tree=tree,cap=cap,ok=ok~=false}
                 spent[tree]=spent[tree]+rank
