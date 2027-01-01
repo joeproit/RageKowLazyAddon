@@ -2,12 +2,29 @@
 
 **WoW Forever · 0.3.0-beta1 · Interface 16001 · English client**
 
-Spend less time in menus between pulls. Lazy sorts chat, suggests a nearby quest, points you back to your body after a death, and keeps an eye on your pet, ammo and bags. The leveling defaults are tuned for a solo Beast Mastery Hunter.
+A solo leveling guide and Hunter combat helper for WoW Forever. Lazy tracks your next objective, uses Questie pins to guide you between stops and points you back to your body after a death.
+
+**Hunter skill chaining** uses one optional macro. Press the same key repeatedly to send your pet, keep Auto Shot running and cycle through the shots you’ve learned. The macro updates as you train new abilities.
+
+Between pulls, Lazy watches pet health, ammo and bag space, handles repairs and gray-item sales, and keeps guild chat separate from public channels.
 
 [Download the main branch ZIP](https://github.com/joeproit/RageKowLazyAddon/archive/refs/heads/main.zip) · [Install](#install) · [Quest guide](#quest-guide) · [Hunter combat](#hunter-combat) · [Troubleshooting](#troubleshooting) · [Uninstall](#uninstall)
 
 > [!IMPORTANT]
 > **Repairs and gray-item sales start enabled.** Open `/lazy settings` before your first vendor visit if you collect gray equipment or want to save gold. Hold **Shift** while opening a merchant to skip both actions for that visit.
+
+## What’s included
+
+| Feature | What you get in game |
+| --- | --- |
+| [Quest guide](#quest-guide) | A movable tracker with progress, quest locking and skips. Questie adds nearby pickups, objectives and turn-ins with a directional arrow, distance and coordinates. |
+| [Hunter skill chaining](#hunter-combat) | One button for pet attack, Auto Shot and a sequence that adapts to Serpent Sting, Arcane Shot and Summon Hawk as you learn them. |
+| [Navigation fixes](#when-a-marker-points-at-the-wrong-place) | Reject a bad pin, save a cave entrance or use the built-in Frostmane Hold route. |
+| [Corpse recovery](#corpse-recovery) | After you release spirit, the compass points back to your body when coordinates are available. Quest guidance resumes on revival. |
+| [Supplies and vendors](#supplies-and-vendors) | Bag space and trainer notices, automatic repairs and gray-item sales. Hunters also get pet, ammo, range and aggro alerts. |
+| [Chat](#chat) | General, Social, Guild and Public tabs, color-coded channels and a command to undo the layout. |
+
+Start with `/lazy settings` to adjust alerts, vendor actions, guide size and opacity. Use `/lazy guide log` to try the tracker without Questie.
 
 ## Install
 
@@ -26,7 +43,7 @@ Spend less time in menus between pulls. Lazy sorts chat, suggests a nearby quest
 | Chat, vendors and settings | Base addon. Chat setup runs automatically on English clients. |
 | Quest log and corpse compass | Base addon with the guide open. Location quality depends on the map data WoW provides. |
 | Local quest compass and pickups | Questie with quest pins enabled. The adapter uses internal fields from Questie 12.23.1. |
-| Hunter guidance | Hunter character. Talents, pet happiness and trainer information depend on client APIs. |
+| Hunter guidance | Hunter character. Pet happiness depends on client support. |
 | One-button combat | Existing character macro named `RK Spam Shot` with the exact starting text given below. |
 
 No BoF guide pack is required. Lazy does not bundle a quest database or a scripted 1–60 route. The guide opens automatically for Hunters. Type `/lazy guide log` on another class to open it without a Questie prompt.
@@ -121,7 +138,7 @@ Lazy checks your actual spellbook at login and after spell changes. It defers ed
 | `/lazy combat setup` | Enable refreshes and check the spellbook again. |
 | `/lazy combat undo` | Restore the saved original and disable refreshes. Custom changes are preserved. |
 
-**Talent suggestions** use Beast Mastery first and aim for 35/16/0 with ordinary points, keeping an existing Endurance Training or Deadly Aspects opener. The guide reads your ranks when supported. It never spends points. References include [StatRat](https://statrat.info/classes/hunter/levelling/) and [WoW Handbook](https://wowhandbook.com/classes/hunter/leveling/).
+**Talent suggestions are inactive in 0.3.0-beta1.** The repository includes a Beast Mastery leveling plan in [Hunter.lua](Hunter.lua), but the [addon manifest](RageKowLazyAddon.toc) leaves that file out. The guide shows pet information in that row. You choose and spend your own talent points.
 
 ## Chat
 
@@ -164,4 +181,4 @@ pandoc lua test-combat.lua
 pandoc lua test-maintenance.lua
 ```
 
-The suites simulate chat migration, combat deferral, quest selection, recovery, spellbook changes, vendor safeguards and settings. They cannot validate all live API behavior. This beta still needs in-game testing across zones and client builds.
+The suites simulate chat migration, combat deferral, quest selection, recovery, spellbook changes, vendor safeguards and settings. They cannot validate all live API behavior. The beta has had an initial in-game smoke test. Coverage across zones, classes and client builds is still limited.
